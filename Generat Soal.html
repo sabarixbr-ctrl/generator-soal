@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Soal Pembelajaran (GSP)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <div class="max-w-5xl mx-auto py-10 px-4">
+        <!-- Header -->
+        <div class="bg-indigo-700 rounded-t-xl p-8 text-white shadow-lg">
+            <h1 class="text-3xl font-bold flex items-center gap-3">
+                <i class="fas fa-file-signature"></i> Generator Soal Pembelajaran (GSP)
+            </h1>
+            <p class="mt-2 text-indigo-100">Sistem Automasi Penyusunan Instrumen Asesmen HOTS & Literasi</p>
+        </div>
+
+        <!-- Form Input -->
+        <div class="bg-white p-8 shadow-md border-x border-b border-slate-200">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Identitas Satuan Pendidikan -->
+                <div class="space-y-4">
+                    <h3 class="font-semibold text-indigo-700 border-b pb-2">Identitas Sekolah</h3>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Nama Satuan Pendidikan</label>
+                        <input type="text" class="w-full p-2 border rounded-md focus:ring-2 focus:ring-indigo-500 outline-none" placeholder="Contoh: SMA Negeri 2 Metro">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Nama Guru</label>
+                            <input type="text" class="w-full p-2 border rounded-md" placeholder="Nama Lengkap">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">NIP Guru</label>
+                            <input type="text" class="w-full p-2 border rounded-md" placeholder="NIP">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konfigurasi Soal -->
+                <div class="space-y-4">
+                    <h3 class="font-semibold text-indigo-700 border-b pb-2">Konfigurasi Soal</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Mata Pelajaran</label>
+                            <input type="text" class="w-full p-2 border rounded-md" placeholder="Contoh: Pendidikan Pancasila">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Kelas/Fase</label>
+                            <select class="w-full p-2 border rounded-md bg-white">
+                                <option>Pilih Kelas</option>
+                                <option>X (Fase E)</option>
+                                <option>XI (Fase F)</option>
+                                <option>XII (Fase F)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Level Kognitif</label>
+                        <select class="w-full p-2 border rounded-md bg-white">
+                            <option>L1 (Pemahaman/C1-C2)</option>
+                            <option>L2 (Aplikasi/C3)</option>
+                            <option>L3 (Penalaran/HOTS/C4-C6)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Detail Materi & CP -->
+                <div class="md:col-span-2 space-y-4 pt-4">
+                    <h3 class="font-semibold text-indigo-700 border-b pb-2">Materi & Capaian</h3>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Capaian Pembelajaran (CP)</label>
+                        <textarea class="w-full p-2 border rounded-md h-20" placeholder="Salin CP di sini..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Tujuan Pembelajaran (TP)</label>
+                        <textarea class="w-full p-2 border rounded-md h-20" placeholder="Salin TP di sini..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Tambahan -->
+                <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-lg">
+                    <div>
+                        <label class="block text-sm font-medium mb-1 text-slate-600">Bentuk Soal</label>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="inline-flex items-center text-xs bg-white border px-2 py-1 rounded"><input type="checkbox" class="mr-1"> PG</label>
+                            <label class="inline-flex items-center text-xs bg-white border px-2 py-1 rounded"><input type="checkbox" class="mr-1"> PG Kompleks</label>
+                            <label class="inline-flex items-center text-xs bg-white border px-2 py-1 rounded"><input type="checkbox" class="mr-1"> Uraian</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1 text-slate-600">Jumlah Soal</label>
+                        <input type="number" class="w-full p-2 border rounded-md" min="1" max="50" value="5">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1 text-slate-600">Konteks Stimulus</label>
+                        <select class="w-full p-2 border rounded-md bg-white">
+                            <option>Personal</option>
+                            <option>Sosial Budaya</option>
+                            <option>Saintifik</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="mt-8 flex gap-4">
+                <button class="flex-1 bg-indigo-700 hover:bg-indigo-800 text-white font-bold py-3 px-6 rounded-lg shadow transition duration-200">
+                    <i class="fas fa-magic"></i> Generate Soal Sekarang
+                </button>
+                <button class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-lg shadow transition duration-200 flex items-center gap-2">
+                    <i class="fas fa-copy"></i> Salin & Buka G-Docs
+                </button>
+            </div>
+        </div>
+
+        <!-- Preview Area (Hidden by default, will show after generate) -->
+        <div class="mt-10 bg-white p-8 rounded-xl shadow-inner border border-dashed border-slate-300">
+            <p class="text-center text-slate-400 italic">Hasil generate soal akan muncul di sini dalam bentuk tabel spreadsheet rapi...</p>
+        </div>
+        
+        <p class="text-center mt-6 text-sm text-slate-500">
+            &copy; 2026 MGMP Pendidikan Pancasila Kota Metro - Developed for Education
+        </p>
+    </div>
+
+</body>
+</html>
